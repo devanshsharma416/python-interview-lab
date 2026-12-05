@@ -20,13 +20,41 @@ python-interview-lab/
 ├── topics/               # Har topic ek RUNNABLE notes file
 │   ├── 01_data_types_mutability.py
 │   ├── ...
-│   └── 11_modern_python.py
+│   ├── 11_modern_python.py
+│   ├── 00-oops-concepts/                              # Concept folders: theory (README) + example.py
+│   ├── 01-python-internals-memory/
+│   ├── 02-concurrency-parallelism-asyncio/
+│   ├── 03-advanced-oop-data-model-metaprogramming/
+│   ├── 04-decorators-generators-functional/
+│   ├── 05-modern-typing-validation-clean-architecture/
+│   └── 06-testing-performance-production-patterns/
 ├── coding/
 │   ├── PROBLEMS.md       # Saare coding problems ki list + progress tracker
 │   ├── solutions/        # Solutions + tests + complexity
 │   └── practice/         # Same problems, khaali functions: TU yahan likhega
 ├── tools/make_practice.py  # solutions se practice stubs banata hai
 └── run.py                # tests chalata hai
+```
+
+## Concept folders se revise kaise karein
+
+`topics/` ke andar 7 concept folders hain. Har folder ka `README.md` = index + "2 minute revision". Har concept ke subfolder mein:
+- `README.md`: simple Hinglish theory, tables, common galtiyan, interview sawaal, "yaad rakh"
+- `example.py`: chalne wala example (`cd` karke `python3 example.py`), output dekh ke samjho
+
+| Folder | Kya cover hai |
+|---|---|
+| [00-oops-concepts](topics/00-oops-concepts/) | Class/object, encapsulation, inheritance, polymorphism, overloading/overriding, abstraction, MRO & super, method types, properties |
+| [01-python-internals-memory](topics/01-python-internals-memory/) | Bytecode, objects, copying, refcount, GC, interning, GIL, weakref & leaks |
+| [02-concurrency-parallelism-asyncio](topics/02-concurrency-parallelism-asyncio/) | Threading, locks, multiprocessing, concurrent.futures, asyncio basics + advanced |
+| [03-advanced-oop-data-model-metaprogramming](topics/03-advanced-oop-data-model-metaprogramming/) | Dunders, `__new__`/singleton, slots, dataclasses, attribute hooks, descriptors, metaclasses, mixins |
+| [04-decorators-generators-functional](topics/04-decorators-generators-functional/) | Closures, decorators, iterators, generators, itertools, functools, context managers |
+| [05-modern-typing-validation-clean-architecture](topics/05-modern-typing-validation-clean-architecture/) | Type hints, generics, Protocols, advanced typing, Pydantic, SOLID, clean architecture, design patterns |
+| [06-testing-performance-production-patterns](topics/06-testing-performance-production-patterns/) | pytest, fixtures, mocking, profiling, performance, logging, retries/idempotency, caching/rate limit/pagination |
+
+Saare examples ek saath chalane ho to:
+```bash
+for f in topics/*/*/example.py; do (cd "$(dirname "$f")" && python3 example.py > /dev/null && echo "ok  $f"); done
 ```
 
 ## Topics ko "runnable notes" kyun banaya?
